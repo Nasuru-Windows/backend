@@ -4,15 +4,15 @@ import { deriveProductFromLineItem } from '../lib/catalog-sync';
 describe('deriveProductFromLineItem', () => {
   it('derives a catalog product from a manual line item', () => {
     const product = deriveProductFromLineItem({
-      description: 'Custom velvet curtains',
+      description: 'Custom arched church window',
       unit: 'set',
       unitPrice: 45000,
     });
 
     expect(product).not.toBeNull();
     expect(product).toMatchObject({
-      id: 'custom-velvet-curtains',
-      name: 'Custom velvet curtains',
+      id: 'custom-arched-church-window',
+      name: 'Custom arched church window',
       unitName: 'set',
       price: 45000,
       kind: 'sheet',

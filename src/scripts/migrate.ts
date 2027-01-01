@@ -87,7 +87,7 @@ async function main() {
     }
   }
 
-  const catalogPath = path.resolve(__dirname, '../../../users/src/data/surface-products.json');
+  const catalogPath = path.resolve(__dirname, '../../../users/src/data/window-products.json');
   if (!fs.existsSync(catalogPath)) {
     throw new Error(`Product catalog not found at ${catalogPath}`);
   }
