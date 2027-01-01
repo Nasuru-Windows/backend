@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { logger } from '../lib/logger';
 
-/** Lightweight access log — method, path, status, duration. No bodies/secrets. */
+/** Lightweight access log: method, path, status, duration. No bodies/secrets. */
 export function requestLog(req: Request, res: Response, next: NextFunction): void {
   const start = Date.now();
   res.on('finish', () => {

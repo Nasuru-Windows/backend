@@ -14,13 +14,13 @@ const DRY_RUN = process.argv.includes('--dry-run');
  *
  * Products are created inactive with placeholder size/dimensions so they can
  * be completed (pictures, real details) from the admin catalog. Stored
- * documents are left untouched — only the products table is written.
+ * documents are left untouched: only the products table is written.
  * Safe to run repeatedly: existing products are skipped (ON CONFLICT).
  */
 async function backfillBillingProducts() {
   console.log(
     DRY_RUN
-      ? 'DRY RUN — scanning invoices and quotations; no products will be created.'
+      ? 'DRY RUN: scanning invoices and quotations; no products will be created.'
       : 'Scanning invoices and quotations for manual line items...',
   );
 
@@ -75,7 +75,7 @@ async function backfillBillingProducts() {
     console.log('No changes were made. Re-run without --dry-run to apply.');
   } else {
     console.log(`New products created:    ${productsCreated}`);
-    console.log('Done. New products are inactive — add pictures/details in the admin catalog.');
+    console.log('Done. New products are inactive. Add pictures/details in the admin catalog.');
   }
 }
 

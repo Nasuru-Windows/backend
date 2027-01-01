@@ -218,7 +218,7 @@ router.get(
   }),
 );
 
-// GET /api/public/sitemap-articles — slugs + updated dates for the sitemap
+// GET /api/public/sitemap-articles: slugs + updated dates for the sitemap
 router.get(
   '/sitemap-articles',
   wrap(async (_req, res) => {

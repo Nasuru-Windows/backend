@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { env } from './env';
 
 /**
- * Neon Database client tag function — parameterized SQL queries.
+ * Neon Database client tag function: parameterized SQL queries.
  * Backend ONLY. Never expose your DATABASE_URL.
  *
  * Fallback connection string is used when env var is missing so that importing this

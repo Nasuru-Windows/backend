@@ -314,7 +314,7 @@ function checkSeo(a: Seed) {
   const warn: string[] = [];
   if (a.metaTitle.length > 60) warn.push(`metaTitle ${a.metaTitle.length}>60`);
   if (a.metaDescription.length < 110 || a.metaDescription.length > 160) warn.push(`metaDescription ${a.metaDescription.length}`);
-  if (/[—–]|&mdash;|&ndash;/.test(a.html + a.title + a.excerpt + a.metaTitle + a.metaDescription)) warn.push('contains dash character');
+  if (/[\u2014\u2013]|&mdash;|&ndash;/.test(a.html + a.title + a.excerpt + a.metaTitle + a.metaDescription)) warn.push('contains dash character');
   if (warn.length) console.warn(`  ! ${a.title}: ${warn.join(', ')}`);
 }
 

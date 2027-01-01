@@ -16,7 +16,7 @@ const options: sanitizeHtml.IOptions = {
     span: ['style'],
   },
   allowedSchemes: ['http', 'https', 'mailto', 'tel'],
-  // Only allow https images (Cloudinary) — blocks javascript:/data: payloads.
+  // Only allow https images (Cloudinary): blocks javascript:/data: payloads.
   allowedSchemesByTag: { img: ['https'] },
   transformTags: {
     // Force safe rel on links that open new tabs.

@@ -10,7 +10,7 @@ export interface AdminTokenPayload {
 }
 
 /**
- * Verifies email/password against Neon Database — entirely server-side.
+ * Verifies email/password against Neon Database: entirely server-side.
  * The admin frontend never touches the database directly; it only ever talks to this backend.
  */
 export async function verifyCredentials(

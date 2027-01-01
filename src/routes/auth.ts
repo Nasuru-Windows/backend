@@ -21,7 +21,7 @@ const loginLimiter = rateLimit({
   message: { error: 'Too many login attempts, please try again later.' },
 });
 
-// POST /api/admin/auth/login — public. Verifies credentials server-side against
+// POST /api/admin/auth/login: public. Verifies credentials server-side against
 // Neon Database and returns a backend-signed JWT (the admin never talks to the DB directly).
 router.post(
   '/login',
@@ -39,12 +39,12 @@ router.post(
   }),
 );
 
-// GET /api/admin/auth/me — protected. Lets the admin app validate its token.
+// GET /api/admin/auth/me: protected. Lets the admin app validate its token.
 router.get('/me', requireAdmin, (req: AuthedRequest, res: Response) => {
   res.json({ id: req.userId, email: req.userEmail, role: 'admin' });
 });
 
-// POST /api/admin/auth/logout — stateless tokens, so the client just discards it.
+// POST /api/admin/auth/logout: stateless tokens, so the client just discards it.
 router.post('/logout', (_req, res) => {
   res.json({ ok: true });
 });
