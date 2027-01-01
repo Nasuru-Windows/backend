@@ -13,7 +13,7 @@ const invoice = {
   documentType: 'invoice',
   clientName: 'Example Client',
   issueDate: '2026-11-14',
-  lineItems: [{ description: 'Wall panels', quantity: 2, unit: 'panel', unitPrice: 1250 }],
+  lineItems: [{ description: 'Casement windows', quantity: 2, unit: 'window', unitPrice: 1250 }],
 };
 
 describe('billingDocumentSchema', () => {
@@ -24,13 +24,13 @@ describe('billingDocumentSchema', () => {
       lineItems: [
         {
           ...invoice.lineItems[0],
-          productId: 'uv-marble-8x4',
+          productId: 'aluminium-casement-window-1200x1200',
         },
       ],
     });
 
     expect(result.customerId).toBe('550e8400-e29b-41d4-a716-446655440000');
-    expect(result.lineItems[0].productId).toBe('uv-marble-8x4');
+    expect(result.lineItems[0].productId).toBe('aluminium-casement-window-1200x1200');
   });
 
   it('requires a valid-until date for quotations', () => {
@@ -84,7 +84,7 @@ describe('billingDocumentSchema', () => {
     expect(() =>
       billingDocumentSchema.parse({
         ...invoice,
-        lineItems: [{ description: 'Panel', quantity: 0, unit: 'piece', unitPrice: 100 }],
+        lineItems: [{ description: 'Window', quantity: 0, unit: 'piece', unitPrice: 100 }],
       }),
     ).toThrow();
   });
@@ -93,13 +93,13 @@ describe('billingDocumentSchema', () => {
     expect(() =>
       billingDocumentSchema.parse({
         ...invoice,
-        lineItems: [{ description: 'Panel', quantity: 1, unit: 'piece', unitPrice: 1.1 }],
+        lineItems: [{ description: 'Window', quantity: 1, unit: 'piece', unitPrice: 1.1 }],
       }),
     ).not.toThrow();
     expect(() =>
       billingDocumentSchema.parse({
         ...invoice,
-        lineItems: [{ description: 'Panel', quantity: 1, unit: 'piece', unitPrice: 1.001 }],
+        lineItems: [{ description: 'Window', quantity: 1, unit: 'piece', unitPrice: 1.001 }],
       }),
     ).toThrow();
   });
@@ -109,7 +109,7 @@ describe('calculateBillingTotals', () => {
   it('calculates line totals, percentage discount, shipping and tax to cents', () => {
     const totals = calculateBillingTotals(
       [
-        { description: 'Panels', quantity: 2, unit: 'panel', unitPrice: 100 },
+        { description: 'Windows', quantity: 2, unit: 'window', unitPrice: 100 },
         { description: 'Delivery', quantity: 1, unit: 'service', unitPrice: 50 },
       ],
       'percent',
@@ -120,7 +120,7 @@ describe('calculateBillingTotals', () => {
 
     expect(totals).toEqual({
       lineItems: [
-        { description: 'Panels', quantity: 2, unit: 'panel', unitPrice: 100, lineTotal: 200 },
+        { description: 'Windows', quantity: 2, unit: 'window', unitPrice: 100, lineTotal: 200 },
         { description: 'Delivery', quantity: 1, unit: 'service', unitPrice: 50, lineTotal: 50 },
       ],
       subtotal: 250,
@@ -134,7 +134,7 @@ describe('calculateBillingTotals', () => {
   it('rejects a fixed discount larger than the subtotal', () => {
     expect(() =>
       calculateBillingTotals(
-        [{ description: 'Panel', quantity: 1, unit: 'panel', unitPrice: 100 }],
+        [{ description: 'Window', quantity: 1, unit: 'window', unitPrice: 100 }],
         'fixed',
         100.01,
         0,
@@ -234,10 +234,10 @@ describe('mapBillingDocument', () => {
       total_amount: 30000,
       line_items: [
         {
-          productId: 'uv-marble-8x4',
-          description: 'PVC/UV marble sheet',
+          productId: 'aluminium-casement-window-1200x1200',
+          description: 'Aluminium casement window',
           quantity: 1,
-          unit: 'sheet',
+          unit: 'window',
           unitPrice: 30000,
           lineTotal: 30000,
         },
@@ -254,6 +254,6 @@ describe('mapBillingDocument', () => {
     const mapped = mapBillingDocument(row);
     expect(mapped.status).toBe('expired');
     expect(mapped.customerId).toBe('550e8400-e29b-41d4-a716-446655440000');
-    expect(mapped.lineItems[0].productId).toBe('uv-marble-8x4');
+    expect(mapped.lineItems[0].productId).toBe('aluminium-casement-window-1200x1200');
   });
 });

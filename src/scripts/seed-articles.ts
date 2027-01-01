@@ -2,8 +2,13 @@ import { sql } from '../lib/db';
 import { slugify, estimateReadingMinutes } from '../lib/slug';
 
 /**
- * Seeds starter SEO articles (original copy) and categories. Safe to re-run: upserts by slug.
- * Articles are published; edit or unpublish them anytime from the admin dashboard.
+ * Seeds window, door and glass guides (original copy) and their categories. Safe to re-run:
+ * upserts by slug. Articles are published; edit or unpublish them anytime from the admin.
+ *
+ * These guides cover keywords the existing price guides do not: curtain wall, spider glass,
+ * aluminium and frameless glass doors, projected windows, shop fronts, office partitions,
+ * burglary-proof casement windows, reflective glass and windows for churches and halls.
+ * In-text links point at the existing guides on the live site.
  */
 
 type Seed = {
@@ -19,743 +24,279 @@ type Seed = {
 };
 
 const CATEGORIES: Record<string, string> = {
-  'Wall Panels': 'Ideas and guides for WPC, fluted, acoustic and decorative wall panels.',
-  Flooring: 'SPC, vinyl and composite flooring guides for indoor and outdoor spaces.',
-  'Decor Guides': 'Buying tips, styling advice and care guides for interior finishes.',
-  'Curtains & Fabrics': 'Curtains, blinds and upholstery fabric guides for Nigerian homes and offices.',
-  'Wallpaper & Stone': 'Wallpaper and stone-effect cladding ideas for feature walls.',
+  'Window Guides': 'How to choose casement, sliding, projected and fixed aluminium windows.',
+  'Doors & Glass': 'Aluminium doors, frameless glass doors and glass options for homes and businesses.',
+  'Commercial Glazing': 'Curtain wall, spider glass, shop fronts and office partitions for commercial buildings.',
+  Security: 'Burglary proof, security mesh and safety glass for Nigerian homes and businesses.',
 };
 
 const ARTICLES: Seed[] = [
   {
-    title: 'WPC Wall Panels: A Practical Buyer Guide',
+    title: 'Curtain Wall Glazing in Nigeria: Types, Costs and Uses',
     excerpt:
-      'Thinking about WPC wall panels? Learn what they are made of, where they work best, how they compare with wood and PVC, and what to check before you buy.',
-    metaTitle: 'WPC Wall Panels: What They Are & How to Choose',
+      'What a curtain wall is, how stick and unitised systems differ, where spider glass fits in, and what drives the cost of a glass facade in Nigeria.',
+    metaTitle: 'Curtain Wall Glazing in Nigeria: Types, Costs & Uses',
     metaDescription:
-      'A plain-English guide to WPC wall panels: materials, benefits, comparison with wood and PVC, styling ideas and a pre-purchase checklist.',
-    keywords: ['WPC wall panels', 'wood plastic composite', 'interior wall cladding', 'wall panel buying guide'],
-    categories: ['Wall Panels', 'Decor Guides'],
-    daysAgo: 2,
-    featured: true,
-    html: `<p>If you have browsed interior design inspiration lately, you have probably seen ribbed, wood-toned walls that look warm and expensive. Many of them are <strong>WPC wall panels</strong>. This guide explains what they are, why designers like them, and how to pick the right ones for your space.</p>
-<h2>What is a WPC wall panel?</h2>
-<p>WPC stands for wood plastic composite. The panel is made by blending fine wood fibre with a thermoplastic binder and a few additives, then shaping the mixture into long, interlocking boards. The result looks like timber but behaves more like a modern engineered material. Most panels have a hollow or ribbed core, which keeps them light and easy to handle.</p>
-<h2>Why people choose them</h2>
+      'A plain guide to curtain wall and glass facades in Nigeria: stick vs unitised systems, spider glass, glass choices and what affects the cost per square metre.',
+    keywords: ['curtain wall Nigeria', 'curtain wall glazing', 'glass facade', 'structural glazing', 'spider glass', 'curtain wall cost per square metre'],
+    categories: ['Commercial Glazing'],
+    daysAgo: 0,
+    html: `<p>Drive through Victoria Island, Ikeja or Lekki and you will see offices, banks, plazas and churches wrapped in glass. That glass skin is a <strong>curtain wall</strong>: a lightweight aluminium frame, filled with glass, that hangs on the outside of the building structure instead of carrying the building's weight. This guide explains the main types, the glass choices and what decides the price.</p>
+<h2>What is a curtain wall?</h2>
+<p>A curtain wall is a non-structural facade. The concrete or steel frame holds the building up, while the aluminium curtain wall is fixed to the slab edges and keeps out rain, wind and dust. Because it carries only its own weight and wind load, it can run across several floors as one continuous sheet of glass, which is why it is popular for offices, hotels, hospitals, shopping plazas, stairwell towers and church frontages.</p>
+<h2>Main types of curtain wall</h2>
 <ul>
-<li><strong>Low upkeep:</strong> no sanding, varnishing or repainting. A dry cloth and occasional gentle cleaning is usually enough.</li>
-<li><strong>Better moisture behaviour than raw wood:</strong> the plastic binder protects the wood fibre, so panels are far less prone to swelling and warping.</li>
-<li><strong>Consistent finish:</strong> colour and texture are uniform from board to board, which makes large walls look neat.</li>
-<li><strong>Fast installation:</strong> tongue-and-groove edges and clips mean a feature wall can often be done in a day.</li>
-<li><strong>Light weight:</strong> easier on walls, easier to transport and easier to cut on site.</li>
+<li><strong>Stick system:</strong> vertical mullions and horizontal transoms are fixed on site piece by piece, then glazed. It is the most common system in Nigeria because it is flexible and suits buildings of two to ten floors.</li>
+<li><strong>Unitised system:</strong> complete glazed panels are assembled in the workshop and lifted into place. It is faster on site and suits tall towers and repeated floor plans.</li>
+<li><strong>Structural glazing:</strong> the glass is bonded to the frame with structural silicone so no aluminium caps show outside, giving a smooth, all-glass look.</li>
+<li><strong>Spider glass (point-fixed glazing):</strong> thick tempered glass held at the corners by stainless steel spider fittings, with no frame at all. It is used for entrance canopies, lobbies, shop fronts and feature walls.</li>
 </ul>
-<h2>WPC compared with other wall finishes</h2>
-<p><strong>Solid wood</strong> looks beautiful but needs regular care and reacts to humidity. <strong>PVC panels</strong> are budget-friendly yet can feel thin and less premium. <strong>Paint or wallpaper</strong> is quick and cheap but marks easily and needs refreshing. WPC sits in the middle: richer in texture than PVC, steadier than timber and easier to live with than paint.</p>
-<h2>Where they work best</h2>
-<p>Living-room feature walls, TV backdrops, bedroom headboard walls, office reception areas, boardrooms, hotel corridors and shop windows. For rooms with direct rain or sun exposure, ask for an outdoor-rated WPC product instead of an indoor one.</p>
-<h2>Styling tips</h2>
+<h2>Choosing the glass</h2>
+<p>Glass decides how the building looks, how hot it gets inside and how safe it is. Reflective and tinted glass are the usual choice in Nigeria because they cut glare and solar heat and give daytime privacy. Tempered glass is used where people can touch or impact the glass, and laminated glass holds together if it breaks, which matters above walkways. Double-glazed units reduce heat and noise further for air-conditioned offices. See our guide to <a href="/articles/window-glass-types-and-prices-in-nigeria">window glass types and prices</a> for more detail.</p>
+<h2>What affects the cost of a curtain wall</h2>
 <ul>
-<li>Run the ribs <strong>vertically</strong> to make ceilings feel taller.</li>
-<li>Choose <strong>warm walnut or oak tones</strong> for cosy rooms and lighter shades for small, dim spaces.</li>
-<li>Add <strong>LED strips</strong> beside or behind the panels to create soft shadow lines at night.</li>
-<li>Limit panels to one wall in a small room so the space does not feel closed in.</li>
+<li><strong>Area and height:</strong> curtain walls are priced per square metre, and higher floors need more scaffolding or access equipment.</li>
+<li><strong>System type:</strong> structural glazing and spider glass cost more than a standard stick system with pressure caps.</li>
+<li><strong>Glass specification:</strong> reflective, tempered, laminated and double-glazed glass each raise the price per square metre.</li>
+<li><strong>Aluminium profile:</strong> deeper, heavier mullions are needed for wider spans and stronger wind loads.</li>
+<li><strong>Openers:</strong> projected vents and doors built into the facade add hardware and labour.</li>
 </ul>
-<h2>Checklist before you buy</h2>
-<ol>
-<li>Confirm the panel is rated for <strong>indoor or outdoor</strong> use.</li>
-<li>Ask for a <strong>sample</strong> and check the colour in your own room lighting.</li>
-<li>Check the board <strong>thickness and length</strong> against your wall height to reduce joins and waste.</li>
-<li>Ask what <strong>trims, end caps and clips</strong> are needed and whether they are sold with the panels.</li>
-<li>Add about <strong>10% extra</strong> to your area for cuts and mistakes.</li>
-</ol>
-<h2>Need help choosing?</h2>
-<p>Send us your wall size and the look you want and we will recommend a suitable panel and quantity, with a free quote and no obligation.</p>`,
+<p>Because every facade is different, a reliable price comes from drawings or a site visit. Send us the elevation drawings or the width and height of each glazed area and we will quote per square metre with the glass and system clearly stated.</p>
+<h2>Maintenance</h2>
+<p>A well-built curtain wall needs little care: wash the glass regularly to remove harmattan dust, keep drainage holes clear and have the silicone joints inspected every few years. Cracked glass should be replaced quickly to protect the seals around it.</p>
+<p>Planning a glass facade? Contact us with your drawings for a curtain wall quote.</p>`,
   },
   {
-    title: 'Fluted Wall Panels: How to Style, Light and Install Them',
+    title: 'Aluminium Doors in Nigeria: Swing, Sliding and Frameless Glass',
     excerpt:
-      'Fluted panels are one of the biggest interior trends. See where they work, how to light them for drama, and the installation basics to get a clean finish.',
-    metaTitle: 'Fluted Wall Panels: Styling, Lighting & Installation Tips',
+      'Compare aluminium swing doors, sliding patio doors, frameless glass doors and automatic sensor doors, with tips on glass, locks and where each one works best.',
+    metaTitle: 'Aluminium & Glass Doors in Nigeria: Types Compared',
     metaDescription:
-      'How to use fluted wall panels at home or in the office: layout ideas, lighting tricks, installation basics and common mistakes to avoid.',
-    keywords: ['fluted wall panels', 'ribbed wall panels', 'feature wall ideas', 'TV wall design'],
-    categories: ['Wall Panels', 'Decor Guides'],
-    daysAgo: 6,
-    html: `<p>Fluted, or ribbed, wall panels bring depth and rhythm to a flat wall. The vertical grooves catch light differently through the day, which makes even a simple room feel designed. Here is how to use them well.</p>
-<h2>Where fluted panels look great</h2>
-<ul>
-<li>Behind a <strong>TV or fireplace</strong> as a statement wall</li>
-<li>As a <strong>headboard wall</strong> in the bedroom</li>
-<li>In <strong>reception areas</strong> and office lobbies where first impressions matter</li>
-<li>Along <strong>staircases and corridors</strong> to add interest to long walls</li>
-<li>Around <strong>bar and counter backdrops</strong> in restaurants and lounges</li>
-</ul>
-<h2>Pick the right colour and finish</h2>
-<p>Natural wood tones feel warm and classic. Charcoal and black look dramatic and modern. White and soft grey keep small rooms bright. A matte finish hides fingerprints and reduces glare, which is useful in busy or well-lit spaces.</p>
-<h2>Lighting makes the difference</h2>
-<p>Because the surface is textured, <strong>side lighting</strong> shows it off best. Try warm LED strips set into a recess, wall washers from the ceiling, or slim wall lights on either side. Avoid a single harsh spotlight pointed straight at the wall, which can flatten the effect.</p>
-<h2>Installation basics</h2>
-<ol>
-<li><strong>Check the wall.</strong> It should be dry, clean and reasonably flat. Fix damp problems first.</li>
-<li><strong>Mark a vertical reference line</strong> with a spirit level so the first board starts straight.</li>
-<li><strong>Fix battens or glue</strong> according to the panel type and your wall surface.</li>
-<li><strong>Interlock boards one by one</strong>, checking alignment as you go.</li>
-<li><strong>Leave a small expansion gap</strong> at the edges and cover it with trim.</li>
-<li><strong>Finish with trims and end caps</strong> for clean corners.</li>
-</ol>
-<h2>Common mistakes</h2>
-<ul>
-<li>Skipping the sample and discovering the shade looks different at home</li>
-<li>Starting on an uneven wall, so gaps grow towards the top</li>
-<li>Forgetting trims in the order</li>
-<li>Covering every wall in the room, which can make the space feel heavy</li>
-</ul>
-<p>Not sure which style suits your room? Tell us the dimensions and the look you like, and we will help you pick.</p>`,
-  },
-  {
-    title: 'SPC vs WPC vs Vinyl Flooring: Which Should You Choose?',
-    excerpt:
-      'Confused by flooring acronyms? We compare SPC, WPC and vinyl so you can choose the right floor for comfort, durability and budget.',
-    metaTitle: 'SPC vs WPC vs Vinyl Flooring: How to Choose',
-    metaDescription:
-      'Compare SPC, WPC and vinyl flooring side by side: durability, comfort, water behaviour, best rooms and what to ask before you buy.',
-    keywords: ['SPC flooring', 'WPC flooring', 'vinyl flooring', 'best flooring for home', 'flooring comparison'],
-    categories: ['Flooring', 'Decor Guides'],
-    daysAgo: 10,
-    html: `<p>Modern flooring comes with a lot of letters. Here is a simple comparison to help you choose between <strong>SPC</strong>, <strong>WPC</strong> and <strong>vinyl</strong>.</p>
-<h2>SPC flooring</h2>
-<p>SPC (stone plastic composite) has a dense, rigid core made largely from mineral powder. It is hard-wearing, dimensionally stable and handles heavy furniture and foot traffic well. The trade-off is that it feels firmer underfoot.</p>
-<p><strong>Best for:</strong> living rooms, shops, offices and busy hallways.</p>
-<h2>WPC flooring</h2>
-<p>Indoor WPC flooring uses a slightly softer, thicker core, so it feels more cushioned and quieter to walk on. It is a good choice where comfort matters. Outdoor WPC decking is a different product designed for weather exposure, so always specify which one you need.</p>
-<p><strong>Best for:</strong> bedrooms, family rooms and spaces where you stand for long periods. Outdoor WPC suits patios, balconies and gardens.</p>
-<h2>Vinyl flooring</h2>
-<p>Standard vinyl, in planks, tiles or sheets, is the most budget-friendly option and comes in a huge range of designs. It is thinner, so a smooth subfloor matters more.</p>
-<p><strong>Best for:</strong> rentals, quick refreshes and tight budgets.</p>
-<h2>Quick comparison</h2>
-<ul>
-<li><strong>Toughness:</strong> SPC is usually the strongest, then WPC, then standard vinyl.</li>
-<li><strong>Comfort:</strong> WPC and vinyl feel softer than SPC.</li>
-<li><strong>Cost:</strong> vinyl is typically the lowest, with SPC and WPC priced by thickness and wear layer.</li>
-<li><strong>Look:</strong> all three come in wood, stone and concrete effects.</li>
-</ul>
-<h2>What to ask before buying</h2>
-<ol>
-<li>What is the <strong>wear layer</strong> thickness?</li>
-<li>Is it suitable for the <strong>room and moisture level</strong> you have?</li>
-<li>Does it need an <strong>underlay</strong>?</li>
-<li>What <strong>installation method</strong> does it use (click-lock or glue-down)?</li>
-<li>Can you see a <strong>sample</strong> in your lighting?</li>
-</ol>
-<p>Send us the room sizes and how the space is used, and we will suggest the best option and give you a free quote.</p>`,
-  },
-  {
-    title: 'Acoustic Wall Panels: Quieter Rooms Without Losing Style',
-    excerpt:
-      'Echo-filled rooms are tiring. Learn how acoustic wall panels reduce noise and reverberation while adding a polished look to offices, homes and studios.',
-    metaTitle: 'Acoustic Wall Panels: Reduce Echo & Add Style',
-    metaDescription:
-      'How acoustic wall panels work, where to use them, and how to choose a design that improves sound and looks great in homes and offices.',
-    keywords: ['acoustic wall panels', 'sound absorbing panels', 'noise reduction', 'office interior design'],
-    categories: ['Wall Panels', 'Decor Guides'],
-    daysAgo: 14,
-    html: `<p>Hard walls, tile floors and glass make modern rooms look sharp, but they also bounce sound around. The result is echo, muddy conversations and tiring meetings. <strong>Acoustic wall panels</strong> soften that sound while doubling as decoration.</p>
-<h2>How they work</h2>
-<p>Acoustic panels have a surface and backing designed to absorb sound energy instead of reflecting it. This shortens the echo (reverberation) inside the room so voices and music sound clearer. They improve how a room <em>sounds</em> inside; they are not the same as full soundproofing that blocks noise from passing through walls.</p>
-<h2>Where to use them</h2>
-<ul>
-<li><strong>Offices and meeting rooms</strong> for clearer calls and conversations</li>
-<li><strong>Restaurants and cafes</strong> where noise builds up quickly</li>
-<li><strong>Home theatres and music rooms</strong> for cleaner audio</li>
-<li><strong>Schools, churches and event halls</strong> with high ceilings and hard surfaces</li>
-<li><strong>Open-plan living spaces</strong> that feel echoey</li>
-</ul>
-<h2>Design options</h2>
-<p>Modern acoustic panels come in slatted wood-look finishes, fabric-wrapped boards and perforated designs. Slatted styles blend into a decor scheme and look like a deliberate feature wall instead of a technical add-on.</p>
-<h2>Planning coverage</h2>
-<ul>
-<li>You rarely need to cover every wall. Treating <strong>part of the wall area</strong>, especially opposite hard surfaces, can make a clear difference.</li>
-<li>Add soft furnishings such as <strong>curtains and rugs</strong> to help absorb more sound.</li>
-<li>Place panels at <strong>head height</strong> where voices travel.</li>
-</ul>
-<h2>Questions to ask the supplier</h2>
-<ol>
-<li>Is the panel designed for <strong>sound absorption</strong>, or purely decorative?</li>
-<li>What <strong>backing material</strong> does it use?</li>
-<li>How is it <strong>installed</strong> and what fixings are included?</li>
-<li>What colours and finishes are available?</li>
-</ol>
-<p>Tell us about your room and what bothers you about the sound, and we will recommend a suitable panel.</p>`,
-  },
-  {
-    title: 'Flexible Stone and Ceramic Tile: Natural Looks, Lighter Weight',
-    excerpt:
-      'Love the look of stone or brick but worried about weight and cost? Flexible stone and flexible ceramic tile may be the answer. Here is how they work.',
-    metaTitle: 'Flexible Stone & Ceramic Tile: Uses, Pros & Tips',
-    metaDescription:
-      'A beginner guide to flexible stone and flexible ceramic tile for interior and exterior walls: benefits, uses, installation and care.',
-    keywords: ['flexible stone', 'flexible ceramic tile', 'stone wall cladding', 'lightweight wall tiles'],
-    categories: ['Decor Guides'],
-    daysAgo: 18,
-    html: `<p>Real stone walls look fantastic, but the weight, cost and installation effort put many people off. <strong>Flexible stone</strong> and <strong>flexible ceramic tile</strong> offer a similar character in a thin, light and bendable form.</p>
-<h2>What are they?</h2>
-<p>These are very thin wall-cladding sheets finished to resemble natural stone, brick, slate or textured ceramic. Because they are thin and flexible, they can follow gentle curves, wrap around columns and be cut with simple tools.</p>
-<h2>Advantages</h2>
-<ul>
-<li><strong>Lightweight:</strong> puts little load on the wall and is easier to transport and handle.</li>
-<li><strong>Quicker to install</strong> than heavy natural stone or traditional tiles.</li>
-<li><strong>Curved surface friendly:</strong> suitable for arches, columns and rounded features.</li>
-<li><strong>Wide look range:</strong> brick, slate, travertine and cement-style textures.</li>
-<li><strong>Often more budget-friendly</strong> than natural stone once installation is counted.</li>
-</ul>
-<h2>Popular uses</h2>
-<ul>
-<li>Feature walls and fireplaces</li>
-<li>Shop fronts, reception desks and bar fronts</li>
-<li>Entrance walls and gate pillars (choose an outdoor-rated product)</li>
-<li>Restaurant and hotel windows</li>
-</ul>
-<h2>Installation tips</h2>
-<ol>
-<li>Start with a <strong>clean, dry, flat surface</strong>.</li>
-<li>Use the <strong>adhesive recommended</strong> for the product and substrate.</li>
-<li>Mix pieces from <strong>several boxes</strong> so pattern and shade look natural.</li>
-<li>Follow the supplier guidance on <strong>grouting or joint treatment</strong>.</li>
-<li>Seal edges and corners as advised for wet or exterior areas.</li>
-</ol>
-<h2>Care</h2>
-<p>Wipe with a damp cloth and mild cleaner. Avoid harsh chemicals and abrasive pads, which can dull the surface.</p>
-<p>Share a photo of your wall and the look you want, and we will suggest the right product and quantity.</p>`,
-  },
-  {
-    title: 'How to Clean and Care for Wall Panels and Flooring',
-    excerpt:
-      'Keep composite wall panels and flooring looking new with these simple, safe cleaning habits, and learn which products to avoid.',
-    metaTitle: 'How to Clean & Maintain Wall Panels and Flooring',
-    metaDescription:
-      'Easy care guide for WPC wall panels, SPC and vinyl flooring: daily habits, deep cleaning, products to avoid and when to call for help.',
-    keywords: ['clean wall panels', 'care for SPC flooring', 'maintain WPC panels', 'floor cleaning tips'],
-    categories: ['Decor Guides'],
-    daysAgo: 22,
-    html: `<p>One of the best things about modern composite panels and flooring is how easy they are to look after. A few good habits will keep them looking fresh for years.</p>
-<h2>Wall panels</h2>
-<ul>
-<li><strong>Dust regularly</strong> with a dry microfibre cloth, especially on fluted or ribbed surfaces where dust settles in the grooves.</li>
-<li><strong>Wipe marks</strong> with a slightly damp cloth and a mild, pH-neutral cleaner.</li>
-<li>Use a <strong>soft brush or vacuum brush attachment</strong> for the grooves.</li>
-<li><strong>Dry the surface</strong> afterwards instead of leaving water to sit.</li>
-</ul>
-<h2>Flooring</h2>
-<ul>
-<li><strong>Sweep or vacuum</strong> often to remove grit that can scratch the surface.</li>
-<li>Mop with a <strong>well-wrung mop</strong> and a floor cleaner suitable for the product. Avoid flooding the floor.</li>
-<li>Place <strong>doormats</strong> at entrances and <strong>felt pads</strong> under furniture legs.</li>
-<li>Wipe up spills quickly.</li>
-</ul>
-<h2>What to avoid</h2>
-<ul>
-<li>Bleach, acetone, strong solvents and abrasive scouring pads</li>
-<li>Steam cleaners unless the manufacturer says they are safe</li>
-<li>Dragging heavy furniture without protection</li>
-<li>Wax or polish that the supplier does not recommend</li>
-</ul>
-<h2>Seasonal check</h2>
-<p>Every few months, look over trims, corner pieces and joints. Reseal or re-fix anything that has loosened, and keep the expansion gaps clear.</p>
-<p>If you are unsure whether a cleaner is safe for your product, test it on a hidden corner first, or ask us.</p>`,
-  },
-  {
-    title: 'PVC Wall Panels: Pros, Cons and Where They Work Best',
-    excerpt:
-      'PVC wall panels are one of the most affordable ways to refresh a room. Learn where they shine, where they do not, and how to choose a good quality panel.',
-    metaTitle: 'PVC Wall Panels: Pros, Cons & Best Uses',
-    metaDescription:
-      'Everything you need to know about PVC wall panels: benefits, limits, best rooms, installation basics and buying tips for homes and offices.',
-    keywords: ['PVC wall panels', 'PVC cladding', 'affordable wall panels', 'bathroom wall panels', 'kitchen wall panels'],
-    categories: ['Wall Panels', 'Decor Guides'],
+      'Aluminium swing doors, sliding doors, frameless glass doors and automatic doors compared for Nigerian homes, offices and shops, with glass and lock advice.',
+    keywords: ['aluminium door', 'aluminium glass door', 'aluminium sliding door', 'frameless glass door', 'automatic sliding door Nigeria', 'glass door price in Lagos'],
+    categories: ['Doors & Glass'],
     daysAgo: 1,
-    html: `<p>If you want a clean, modern wall without the cost of tiles or the mess of plastering, <strong>PVC wall panels</strong> are worth a look. They are light, quick to fit and available in a wide range of looks.</p>
-<h2>What are PVC wall panels?</h2>
-<p>PVC wall panels are made from polyvinyl chloride and formed into flat or profiled boards that click or slot together. Many are printed or laminated with finishes such as wood grain, marble, plain colours and 3D textures.</p>
-<h2>Advantages</h2>
+    html: `<p>Aluminium doors are everywhere in modern Nigerian buildings: office entrances, shop fronts, balconies, kitchens leading to the yard and the sliding doors that open a living room onto a terrace. They do not rust, warp or attract termites, and they can hold large panels of glass. Here is how the main types compare.</p>
+<h2>Aluminium swing (hinged) doors</h2>
+<p>The everyday aluminium glass door. A single or double leaf hinges from the frame, with glass in the upper part or the full height. Swing doors suit offices, shops, clinics, balconies and internal partitions. Ask for a good lock, strong hinges and a door closer on busy entrances so the door does not slam.</p>
+<h2>Aluminium sliding doors</h2>
+<p>Sliding doors run on a track, so they never take up floor space when open. They are ideal for balconies, patios and living rooms, and a three-track frame lets you add a sliding mosquito net. Choose quality rollers and a heavy bottom track: cheap rollers are the main reason sliding doors become hard to move. The same advice applies to <a href="/articles/sliding-window-prices-in-nigeria-2026">sliding windows</a>.</p>
+<h2>Frameless glass doors</h2>
+<p>A frameless glass door is a single panel of thick tempered glass, usually 10mm or 12mm, held by stainless steel patch fittings and turning on a floor spring. With no visible frame, it looks clean and premium, which is why banks, showrooms, hotels, offices and boutiques use it. Only tempered glass should be used, because it is much stronger than ordinary glass and breaks into blunt pieces.</p>
+<h2>Automatic sensor doors</h2>
+<p>Automatic sliding doors open when a sensor detects someone approaching. They suit supermarkets, hospitals, banks and hotels with heavy foot traffic. Plan for backup power, because an automatic door must still open and lock safely during a power cut.</p>
+<h2>Choosing glass and finish</h2>
 <ul>
-<li><strong>Affordable:</strong> usually among the lowest-cost panel options.</li>
-<li><strong>Water resistant:</strong> the material does not soak up moisture, which suits damp-prone areas.</li>
-<li><strong>Easy to clean:</strong> a damp cloth removes most marks.</li>
-<li><strong>Quick to install:</strong> light boards that can be cut with basic tools.</li>
-<li><strong>Many designs:</strong> from calm plain colours to bold marble and wood effects.</li>
+<li><strong>Clear glass</strong> for shop fronts and entrances where you want people to see in.</li>
+<li><strong>Frosted glass</strong> for bathrooms, offices and private rooms.</li>
+<li><strong>Tinted or reflective glass</strong> to reduce heat and glare on sun-facing doors.</li>
+<li><strong>Frame colours:</strong> white, grey, black, bronze and wood-grain powder coatings.</li>
 </ul>
-<h2>Limitations to know</h2>
-<ul>
-<li>PVC can feel <strong>less rigid and less premium</strong> than WPC or solid wood alternatives.</li>
-<li>Thin panels can <strong>dent or scratch</strong> in busy areas.</li>
-<li>Panels are not a substitute for fixing a damp wall. Treat moisture problems first.</li>
-<li>Keep them away from <strong>direct heat sources</strong> such as stoves and open flames.</li>
-</ul>
-<h2>Best places to use them</h2>
-<p>Bathrooms and toilets, kitchens (away from the cooker), laundry areas, shop windows, stairwell walls, kids rooms and ceilings in low-traffic spaces. For feature walls where you want more depth and weight, consider WPC or fluted panels instead.</p>
-<h2>How to choose a good one</h2>
-<ol>
-<li>Check the <strong>thickness</strong> and press the surface gently. It should not flex too easily.</li>
-<li>Look at the <strong>joints</strong>. Edges should lock together tightly.</li>
-<li>Ask about <strong>colour consistency</strong> between batches.</li>
-<li>Ask which <strong>trims and corner pieces</strong> are available.</li>
-<li>Request a <strong>sample</strong> and view it in your own room light.</li>
-</ol>
-<h2>Installation overview</h2>
-<p>Clean the wall, fix battens if the surface is uneven, start from one corner with a level line, interlock each panel, then finish edges with trims. Leave small gaps where the supplier recommends so the boards can expand slightly with temperature.</p>
-<p>Tell us the room and the look you want, and we will recommend the right PVC panel with a free quote.</p>`,
+<h2>Security tips</h2>
+<p>For external doors, use laminated or tempered glass, a multi-point lock and, where needed, a separate security door or shutter. Our guide to <a href="/articles/security-and-burglary-proof-window-prices-in-nigeria">burglary-proof windows</a> covers the same options for windows.</p>
+<p>Need a new door? Send us the width and height of the opening for a free quote.</p>`,
   },
   {
-    title: 'PU Stone Wall Panels: Get the Stone Look Without the Weight',
+    title: 'Projected Windows: What They Are and Where to Use Them',
     excerpt:
-      'PU stone wall panels copy the texture of natural stone and brick in a light, easy-to-install board. See how they work and where to use them.',
-    metaTitle: 'PU Stone Wall Panels: Uses, Benefits & Installation',
+      'Projected (awning) windows open outward from the bottom, so they let air in even when it rains. Learn where they work best, typical prices and how to combine them.',
+    metaTitle: 'Projected Windows in Nigeria: Uses, Pros & Prices',
     metaDescription:
-      'What PU stone wall panels are, how they compare with real stone, where to use them indoors and outdoors, and how to install and care for them.',
-    keywords: ['PU stone panels', 'PU stone wall panel', 'faux stone cladding', 'lightweight stone panel', 'stone effect wall'],
-    categories: ['Wall Panels', 'Decor Guides'],
+      'Projected (awning) windows explained: how they open, where to use them in Nigerian buildings, pros and cons, typical 2026 prices and combination designs.',
+    keywords: ['projected window', 'projected window price in Nigeria', 'awning window', 'top hung window', 'aluminium projected window'],
+    categories: ['Window Guides'],
+    daysAgo: 2,
+    html: `<p>A <strong>projected window</strong>, also called an awning or top-hung window, is hinged at the top and pushes outward from the bottom. Because the open sash forms a small roof over the gap, you can leave it open for ventilation during light rain. It is one of the most useful window types for Nigerian buildings and is often built into larger glass walls.</p>
+<h2>Where projected windows work best</h2>
+<ul>
+<li><strong>Bathrooms and toilets:</strong> high-level projected windows with frosted glass give privacy and constant airflow.</li>
+<li><strong>Stairwells and landings:</strong> they open above head height where a casement would get in the way.</li>
+<li><strong>Kitchens:</strong> steam escapes even when it is raining outside.</li>
+<li><strong>Curtain walls and glass facades:</strong> projected vents are the usual opening panel in a <a href="/articles/curtain-wall-glazing-in-nigeria-types-costs-and-uses">curtain wall</a>.</li>
+<li><strong>Combination windows:</strong> a fixed picture window below with a projected window above gives a big view and fresh air.</li>
+</ul>
+<h2>Pros and cons</h2>
+<ul>
+<li><strong>Pros:</strong> ventilation in the rain, good seal when closed, safe at height, works well with reflective and tinted glass.</li>
+<li><strong>Cons:</strong> the opening is smaller than a casement, the sash sticks out over walkways, and it is not a fire escape route.</li>
+</ul>
+<h2>How much does a projected window cost?</h2>
+<p>As a 2026 guide, an aluminium projected window costs about ₦65,000 to ₦130,000 depending on size, aluminium profile and glass. Friction stays, handles and locks also affect the price. Compare this with the costs in our <a href="/articles/aluminium-window-prices-in-nigeria-2026">aluminium window price guide</a> and the <a href="/articles/types-of-windows-in-nigeria-a-complete-guide">guide to window types</a>.</p>
+<h2>Tips before you order</h2>
+<ul>
+<li>Use stainless steel friction stays, which hold the sash at any angle and resist rust.</li>
+<li>Choose frosted glass for bathrooms and reflective or tinted glass on sunny elevations.</li>
+<li>Add a fixed or roll-up mosquito net on the inside, since the sash opens outward.</li>
+<li>Keep the open sash clear of walkways and gates.</li>
+</ul>
+<p>Want projected windows in your building? Send us your sizes for a free quote.</p>`,
+  },
+  {
+    title: 'Shop Front Glass and Aluminium: A Guide for Nigerian Businesses',
+    excerpt:
+      'How to plan an aluminium and glass shop front that shows off your goods, stays secure and suits the Nigerian climate, from glass choice to doors and shutters.',
+    metaTitle: 'Shop Front Glass & Aluminium in Nigeria: Full Guide',
+    metaDescription:
+      'Plan an aluminium and glass shop front for your store in Nigeria: display glass, frameless or aluminium doors, security shutters, signage space and costs.',
+    keywords: ['shop front', 'shop front glass', 'aluminium shop front', 'storefront glass Nigeria', 'glass shop design Lagos'],
+    categories: ['Commercial Glazing', 'Doors & Glass'],
     daysAgo: 3,
-    html: `<p>Natural stone walls look timeless, but they are heavy, expensive and slow to install. <strong>PU stone wall panels</strong> give you a very similar character with a fraction of the weight.</p>
-<h2>What is PU stone?</h2>
-<p>PU stands for polyurethane. Manufacturers cast it in moulds taken from real stone, brick or slate, then colour it by hand or machine. The result is a lightweight panel with realistic ridges, edges and tones.</p>
-<h2>Why people choose PU stone</h2>
+    html: `<p>Your shop front is the first thing a customer sees. A clear, well-lit glass front shows your goods from the road and makes the shop feel open and trustworthy. Pharmacies, supermarkets, boutiques, phone shops, restaurants, banks and car showrooms across Nigeria all rely on aluminium and glass shop fronts. Here is how to plan one.</p>
+<h2>Parts of a shop front</h2>
 <ul>
-<li><strong>Much lighter</strong> than real stone, so walls carry less load and handling is easier.</li>
-<li><strong>Fast to fit:</strong> panels are glued or fixed and can be cut with common tools.</li>
-<li><strong>Realistic look</strong> in stacked stone, rough brick, slate and rock textures.</li>
-<li><strong>Good insulation properties</strong> compared with solid masonry.</li>
-<li><strong>Lower overall cost</strong> once transport and installation are included.</li>
+<li><strong>Display glass:</strong> large fixed panels, usually clear tempered or laminated glass, so customers can see in.</li>
+<li><strong>Entrance door:</strong> an aluminium glass door, a <a href="/articles/aluminium-doors-in-nigeria-swing-sliding-and-frameless-glass">frameless glass door</a> or an automatic sliding door.</li>
+<li><strong>Fanlight and signage band:</strong> glass or aluminium composite panel above the door for your sign.</li>
+<li><strong>Security:</strong> a roller shutter, collapsible gate or laminated glass for night-time protection.</li>
 </ul>
-<h2>Where to use it</h2>
+<h2>Choosing the glass</h2>
+<p>Clear glass sells best because people can see your products. On sun-facing fronts, a light tint or solar film reduces heat and stops goods fading. For safety, use tempered glass in doors and low panels and laminated glass where security matters. Our guide to <a href="/articles/window-glass-types-and-prices-in-nigeria">glass types and prices</a> explains each option.</p>
+<h2>Framed or frameless?</h2>
+<p>An aluminium-framed shop front is cost-effective, strong and easy to repair. A frameless or <a href="/articles/curtain-wall-glazing-in-nigeria-types-costs-and-uses">spider glass</a> front looks more premium and suits banks, showrooms and fashion stores. Many shops combine a framed display with a frameless door.</p>
+<h2>What affects the cost</h2>
 <ul>
-<li>Living-room feature walls and fireplace surrounds (keep clear of direct flame)</li>
-<li>Reception and lobby walls</li>
-<li>Restaurant, cafe and bar windows</li>
-<li>Entrance walls and garden features, using products rated for outdoor use</li>
-<li>Gate pillars and boundary wall accents</li>
+<li>Total glass area and the thickness of the glass.</li>
+<li>Type of entrance door and its hardware.</li>
+<li>Frame colour and profile size.</li>
+<li>Security shutters and signage panels.</li>
+<li>Access at the site, such as a busy roadside or upper-floor shop.</li>
 </ul>
-<h2>PU stone vs real stone</h2>
-<p>Real stone wins on authenticity and long history. PU stone wins on weight, speed and budget, and it is more forgiving on walls that cannot carry heavy cladding. For most homes and commercial windows, the visual difference is small once installed.</p>
-<h2>Installation tips</h2>
-<ol>
-<li>Make sure the wall is <strong>clean, dry and sound</strong>.</li>
-<li>Do a <strong>dry lay</strong> of the panels on the floor first to plan the pattern.</li>
-<li>Use the <strong>adhesive recommended</strong> for the product, plus fixings if advised.</li>
-<li>Mix panels from several boxes so patterns do not repeat in obvious blocks.</li>
-<li>Fill joints and touch up edges as per the supplier guidance.</li>
-</ol>
-<h2>Care</h2>
-<p>Dust with a soft brush or vacuum brush. Wipe with a damp cloth when needed and avoid strong solvents. For outdoor use, check that the panel is UV-stable.</p>
-<p>Want to see colours and textures? Ask us for samples and a free quote.</p>`,
+<h2>Tips for Nigerian shops</h2>
+<ul>
+<li>Leave space for a roller shutter box above the glass if you plan to add one later.</li>
+<li>Use a door closer and a strong lock on the entrance.</li>
+<li>Seal the base well so rainwater and dust stay outside.</li>
+<li>Clean the glass often during harmattan so your display always looks sharp.</li>
+</ul>
+<p>Opening or upgrading a shop? Send us the width and height of your frontage for a shop front quote.</p>`,
   },
   {
-    title: 'How to Choose Curtains: Fabric, Length, Colour and Fit',
+    title: 'Office Glass Partitions in Nigeria: Framed vs Frameless',
     excerpt:
-      'The right curtains can change the whole mood of a room. Learn how to pick fabric, length, fullness and colour like a designer.',
-    metaTitle: 'How to Choose Curtains: Fabric, Length & Colour Guide',
+      'Glass partitions turn open-plan offices into meeting rooms and cabins without losing light. Compare framed aluminium and frameless glass partitions and what they cost.',
+    metaTitle: 'Office Glass Partitions in Nigeria: Framed vs Frameless',
     metaDescription:
-      'A simple guide to choosing curtains for your home: fabric types, correct length and width, colour choices, lining and styling tips.',
-    keywords: ['how to choose curtains', 'curtain fabric', 'living room curtains', 'blackout curtains', 'curtain length'],
-    categories: ['Curtains & Fabrics', 'Decor Guides'],
-    daysAgo: 5,
-    featured: false,
-    html: `<p>Curtains do more than cover a window. They add softness, control light, give privacy and tie the colours of a room together. Here is how to choose them with confidence.</p>
-<h2>1. Decide what the curtains must do</h2>
-<ul>
-<li><strong>Privacy and light control:</strong> choose lined or blackout fabric.</li>
-<li><strong>Soft daylight:</strong> sheer or voile curtains let light in while keeping the view hazy.</li>
-<li><strong>Insulation and sound:</strong> heavier fabrics and thick lining help.</li>
-<li><strong>Decoration only:</strong> go for the texture and colour you love.</li>
-</ul>
-<h2>2. Pick the right fabric</h2>
-<ul>
-<li><strong>Sheer / voile:</strong> light, airy, ideal as an inner layer.</li>
-<li><strong>Linen and linen-look:</strong> relaxed texture and a natural finish.</li>
-<li><strong>Velvet:</strong> rich, heavy and luxurious. Great for bedrooms and formal rooms.</li>
-<li><strong>Blackout:</strong> dense backing that blocks most light, good for bedrooms and media rooms.</li>
-<li><strong>Jacquard:</strong> woven patterns that suit classic and formal windows.</li>
-</ul>
-<h2>3. Get the measurements right</h2>
-<ul>
-<li><strong>Width:</strong> the curtain fabric should be roughly <strong>two times the track or rod width</strong> for a full, elegant fold.</li>
-<li><strong>Height:</strong> mount the rod or track <strong>higher than the window frame</strong>, close to the ceiling, to make the room feel taller.</li>
-<li><strong>Length:</strong> curtains can just kiss the floor, hover slightly above it, or pool softly for a dramatic look. Avoid awkward half-way lengths.</li>
-</ul>
-<h2>4. Choose the colour</h2>
-<p>Pick a shade from your room rather than something that clashes. Neutral curtains such as cream, grey and beige suit most spaces. Deep green, navy and burgundy make bold statements. Patterns work best when the rest of the room is plain.</p>
-<h2>5. Layer for a designer finish</h2>
-<p>Pair <strong>sheers with heavier curtains</strong> on a double track. During the day, keep the sheers closed for soft light. At night, draw the heavier layer for privacy and warmth.</p>
-<h2>6. Heading styles</h2>
-<p>Pinch pleat and wave headings look tailored and formal. Eyelet headings look modern and are easy to slide. Tab and pocket styles feel casual.</p>
-<h2>Care</h2>
-<p>Follow the washing label and avoid ironing velvet directly. Vacuum curtains gently now and then to remove dust.</p>
-<p>Send us your window sizes and room style and we will help you choose fabric, lining and quantity.</p>`,
-  },
-  {
-    title: 'Roller, Roman and Zebra Blinds: Which Blind Is Right for You?',
-    excerpt:
-      'Compare roller, Roman, zebra and venetian blinds so you can choose the right one for light control, privacy and style.',
-    metaTitle: 'Blinds Guide: Roller, Roman, Zebra & Venetian Compared',
-    metaDescription:
-      'Compare the main types of window blinds for your home or office. Learn the pros, best rooms and care tips for each style.',
-    keywords: ['window blinds', 'roller blinds', 'zebra blinds', 'Roman blinds', 'blinds vs curtains'],
-    categories: ['Curtains & Fabrics', 'Decor Guides'],
-    daysAgo: 8,
-    html: `<p>Blinds are neat, space-saving and great for controlling light. Here is how the most popular types compare.</p>
-<h2>Roller blinds</h2>
-<p>A single sheet of fabric that rolls up and down. They are simple, modern and affordable. Choose blackout fabric for bedrooms and light-filtering fabric for living areas.</p>
-<p><strong>Best for:</strong> kitchens, offices, bedrooms and small windows.</p>
-<h2>Zebra (day and night) blinds</h2>
-<p>Alternating sheer and solid stripes let you adjust light by sliding the layers. Closed gives privacy, aligned gives full light, and anything in between softens the glare.</p>
-<p><strong>Best for:</strong> living rooms and offices where light changes through the day.</p>
-<h2>Roman blinds</h2>
-<p>Fabric folds into soft pleats as the blind rises. They feel warm and tailored, and work well with patterned or textured fabric.</p>
-<p><strong>Best for:</strong> bedrooms, dining rooms and formal living rooms.</p>
-<h2>Venetian blinds</h2>
-<p>Horizontal slats in wood-look, aluminium or PVC. Tilt them to direct light up or down without fully opening.</p>
-<p><strong>Best for:</strong> home offices and rooms where you want fine control over glare.</p>
-<h2>Blinds or curtains?</h2>
-<ul>
-<li><strong>Blinds</strong> are tidy and take less space, good for small rooms and kitchens.</li>
-<li><strong>Curtains</strong> add softness, colour and insulation, good for living rooms and bedrooms.</li>
-<li>Many rooms look best with <strong>both</strong>: a blind for daily light control and curtains for style.</li>
-</ul>
-<h2>Measuring tips</h2>
-<ol>
-<li>Decide on <strong>inside-the-frame</strong> or <strong>outside-the-frame</strong> mounting.</li>
-<li>Measure width and height in <strong>three places</strong> and use the smallest width for inside fits.</li>
-<li>Add extra for overlap on outside fits to block light gaps.</li>
-</ol>
-<h2>Care</h2>
-<p>Dust regularly with a soft cloth or duster. Spot-clean fabric blinds with a damp cloth and mild soap.</p>
-<p>Share your window sizes and we will recommend the best blind and give you a free quote.</p>`,
-  },
-  {
-    title: 'Wallpaper Ideas: How to Choose, Style and Apply Wallpaper',
-    excerpt:
-      'Wallpaper is back and better than ever. Discover styles, room-by-room ideas and the key steps for a smooth finish.',
-    metaTitle: 'Wallpaper Ideas & Buying Guide for Every Room',
-    metaDescription:
-      'Wallpaper style ideas for living rooms, bedrooms and offices, plus how to measure, choose a type and apply wallpaper without bubbles.',
-    keywords: ['wallpaper ideas', '3D wallpaper', 'living room wallpaper', 'bedroom wallpaper', 'how to apply wallpaper'],
-    categories: ['Wallpaper & Stone', 'Decor Guides'],
-    daysAgo: 11,
-    html: `<p>Wallpaper is one of the fastest ways to give a room personality. From calm textures to bold murals, there is a design for every taste and space.</p>
-<h2>Popular wallpaper styles</h2>
-<ul>
-<li><strong>Textured and embossed:</strong> add depth without a loud pattern.</li>
-<li><strong>3D designs:</strong> raised patterns that create shadows and a modern feel.</li>
-<li><strong>Floral and botanical:</strong> soft, natural and welcoming.</li>
-<li><strong>Geometric:</strong> clean, contemporary and good for offices.</li>
-<li><strong>Murals and scenic:</strong> a single large image that becomes the focal point.</li>
-<li><strong>Marble and stone effect:</strong> luxury looks without heavy materials.</li>
-</ul>
-<h2>Room-by-room ideas</h2>
-<ul>
-<li><strong>Living room:</strong> a feature wall behind the sofa or TV in a textured or 3D design.</li>
-<li><strong>Bedroom:</strong> soft, calming tones behind the bed. Avoid very busy patterns.</li>
-<li><strong>Kids room:</strong> playful prints, with washable wallpaper for easy cleaning.</li>
-<li><strong>Office:</strong> subtle geometric or textured designs that keep focus.</li>
-<li><strong>Dining area:</strong> rich colours or botanical prints to set the mood.</li>
-</ul>
-<h2>Choosing the type</h2>
-<ul>
-<li><strong>Vinyl-coated:</strong> wipeable and durable, good for busy rooms.</li>
-<li><strong>Non-woven:</strong> easier to hang and strip.</li>
-<li><strong>Peel-and-stick:</strong> quick and renter-friendly for small projects.</li>
-</ul>
-<h2>Measuring and ordering</h2>
-<ol>
-<li>Measure the wall width and height.</li>
-<li>Divide the width by the roll width and round up to get the number of drops.</li>
-<li>Add extra length for <strong>pattern matching</strong>.</li>
-<li>Order a little extra, and make sure all rolls come from the <strong>same batch</strong>.</li>
-</ol>
-<h2>Application basics</h2>
-<ol>
-<li>Prepare the wall: smooth, dry, clean and primed.</li>
-<li>Mark a straight vertical line to start from.</li>
-<li>Apply paste to the wall or paper, depending on the type.</li>
-<li>Smooth from the centre outward to remove bubbles.</li>
-<li>Trim the top and bottom neatly and wipe off excess paste.</li>
-</ol>
-<p>Want help choosing a pattern or estimating rolls? Send us your wall size and we will help.</p>`,
-  },
-  {
-    title: 'Ceiling and Lighting Ideas to Lift Any Room',
-    excerpt:
-      'Great lighting and a well-finished ceiling transform a room. Explore layered lighting, ceiling styles and bulb tips.',
-    metaTitle: 'Ceiling and Lighting Ideas for Nigerian Homes and Offices',
-    metaDescription:
-      'Practical ceiling and lighting ideas: layered lighting, chandeliers, pendants, LED strips, PVC and POP ceilings, and warm vs cool light.',
-    keywords: ['ceiling design ideas', 'lighting ideas', 'LED strip lights', 'chandeliers', 'PVC ceiling'],
-    categories: ['Decor Guides'],
-    daysAgo: 15,
-    html: `<p>Walls and furniture get the attention, but ceilings and lighting decide how a room actually feels. A few smart choices can make a space feel larger, warmer and more luxurious.</p>
-<h2>Use layered lighting</h2>
-<ul>
-<li><strong>Ambient:</strong> the main light source, such as ceiling lights or a central fitting.</li>
-<li><strong>Task:</strong> focused light for reading, cooking or working, such as desk lamps and under-cabinet lights.</li>
-<li><strong>Accent:</strong> highlights features such as art, textured walls and shelves.</li>
-</ul>
-<h2>Popular fittings</h2>
-<ul>
-<li><strong>Chandeliers:</strong> a bold centrepiece for high ceilings, dining areas and entrances.</li>
-<li><strong>Pendant lights:</strong> great over dining tables, kitchen islands and bedside areas.</li>
-<li><strong>Recessed spotlights:</strong> clean and modern, good for even coverage.</li>
-<li><strong>Wall lights:</strong> add soft glow beside beds, mirrors and artwork.</li>
-<li><strong>LED strips:</strong> hidden in coves, behind TVs and under shelves for a soft glow.</li>
-</ul>
-<h2>Ceiling finishes</h2>
-<ul>
-<li><strong>POP / plaster designs:</strong> sculpted borders and cove details with built-in lighting.</li>
-<li><strong>PVC ceiling panels:</strong> light, clean and moisture friendly, popular for kitchens, corridors and commercial spaces.</li>
-<li><strong>Wood-look panels:</strong> bring warmth and a boutique feel to a lounge or restaurant.</li>
-</ul>
-<h2>Warm or cool light?</h2>
-<p>Warm white (around 2700 to 3000K) suits bedrooms and living rooms. Neutral white (around 4000K) suits kitchens and workspaces. Cool white feels sharp and is best kept for utility areas. Dimmers add flexibility.</p>
-<h2>Quick tips</h2>
-<ol>
-<li>Hang pendants <strong>about 75cm above</strong> a table surface.</li>
-<li>Use <strong>more than one light source</strong> per room.</li>
-<li>Match bulb colour temperature across the room.</li>
-<li>Choose fittings that fit the <strong>ceiling height</strong>.</li>
-</ol>
-<p>Need ideas for a specific room? Tell us about it and we will help you plan the lighting and finishes.</p>`,
-  },
-  {
-    title: 'Sofa and Upholstery Fabrics: How to Pick Fabric That Lasts',
-    excerpt:
-      'Choosing upholstery fabric can be confusing. Learn about durability, comfort, cleaning and the best fabrics for family homes.',
-    metaTitle: 'Upholstery Fabric Guide: Choose Fabric for Sofas & Chairs',
-    metaDescription:
-      'Compare velvet, linen, leather-look, chenille and other upholstery fabrics, with tips on durability, cleaning and choosing for family life.',
-    keywords: ['upholstery fabric', 'sofa fabric', 'velvet upholstery', 'best fabric for sofa', 'furniture fabric'],
-    categories: ['Curtains & Fabrics', 'Decor Guides'],
-    daysAgo: 19,
-    html: `<p>A sofa is a big investment, so the fabric matters. The best choice balances good looks, comfort and how much wear it will get.</p>
-<h2>Think about how you live</h2>
-<ul>
-<li><strong>Kids and pets:</strong> choose tightly woven, easy-clean fabrics.</li>
-<li><strong>Heavy daily use:</strong> prioritise durability over delicate textures.</li>
-<li><strong>Formal room:</strong> you can choose softer, more luxurious fabrics.</li>
-<li><strong>Sunny rooms:</strong> pick fabrics with good fade resistance.</li>
-</ul>
-<h2>Popular upholstery fabrics</h2>
-<ul>
-<li><strong>Velvet:</strong> rich and soft with a luxurious sheen. Modern performance velvets are tougher than they look.</li>
-<li><strong>Linen and linen blends:</strong> natural and breathable, but they crease. Blends are more durable.</li>
-<li><strong>Chenille:</strong> soft and cosy with a plush hand-feel, popular for family sofas.</li>
-<li><strong>Leather-look (faux leather):</strong> wipe-clean, stylish and low maintenance.</li>
-<li><strong>Cotton blends:</strong> comfortable and versatile, often easy to refresh.</li>
-</ul>
-<h2>Check these before buying</h2>
-<ol>
-<li>Ask about <strong>abrasion or rub rating</strong> to understand durability.</li>
-<li>Look at the <strong>weave</strong>. Tighter weaves resist snags and stains better.</li>
-<li>Ask about <strong>cleaning instructions</strong> and whether it is stain-treated.</li>
-<li>Get a <strong>swatch</strong> and test it in your own light.</li>
-<li>Check the <strong>colour fastness</strong> if it will sit near windows.</li>
-</ol>
-<h2>Colour advice</h2>
-<p>Mid-tone neutrals such as taupe, grey and sand hide wear well. Dark colours can show dust and lint. Light colours show marks quickly but look fresh and airy in the right setting.</p>
-<h2>Care</h2>
-<p>Vacuum often with a soft attachment, rotate cushions, blot spills quickly and avoid harsh cleaners. Follow the cleaning code on the fabric.</p>
-<p>We stock fabrics for sofas, chairs, cushions and headboards. Ask for swatches and a free quote.</p>`,
-  },
-  {
-    title: 'Wall Panels vs Paint vs POP: What Works Best in Nigerian Homes',
-    excerpt:
-      'Paint peels, POP cracks and plaster needs constant touch-ups. See how wall panels compare for Nigerian homes, offices, hotels and event halls.',
-    metaTitle: 'Wall Panels vs Paint vs POP in Nigeria: Which Is Best?',
-    metaDescription:
-      'Compare wall panels, paint and POP finishes for Nigerian homes and businesses: cost over time, durability in humidity and rain, upkeep and looks.',
-    keywords: ['wall panels in Nigeria', 'POP vs wall panels', 'interior wall finishes Nigeria', 'wall design Lagos', 'TV wall design Nigeria'],
-    categories: ['Wall Panels', 'Decor Guides'],
-    daysAgo: 0,
-    featured: true,
-    html: `<p>Walk into a new duplex in Lagos, Abuja or Port Harcourt and you will usually find three wall finishes: <strong>paint</strong>, <strong>POP</strong> (plaster of Paris) designs and, increasingly, <strong>wall panels</strong>. Each has a place. Here is how they compare in real Nigerian conditions.</p>
-<h2>Paint</h2>
-<p><strong>Good:</strong> cheap upfront, endless colours, quick to apply.<br /><strong>Watch out:</strong> humidity and rainy-season damp can cause bubbling and peeling. Walls near generators, kitchens and car parks pick up soot and marks, so repainting becomes a regular expense.</p>
-<h2>POP and plaster designs</h2>
-<p><strong>Good:</strong> excellent for ceilings, borders and coves, and very popular for sculpted TV walls.<br /><strong>Watch out:</strong> POP can crack with building movement and absorbs moisture if there is a leak. Repairs usually mean redoing the section.</p>
-<h2>Wall panels (WPC, PVC, fluted, PU stone)</h2>
-<p><strong>Good:</strong> factory-finished, no repainting, quick to install and consistent in look. Many panels stand up well to humidity and are easy to wipe clean. Wood-look panels are not attacked by termites the way real timber can be.<br /><strong>Watch out:</strong> choose the right product for the right place, and never install panels over a wall that is still damp.</p>
-<h2>Cost thinking</h2>
-<p>Paint is cheapest on day one, but repainting every couple of years adds up. Panels cost more at the start and save repeat work. For feature walls, reception areas, hotel lobbies, church foyers and shop windows, panels often give the best long-term value.</p>
-<h2>Which to use where</h2>
-<ul>
-<li><strong>Living-room TV wall:</strong> fluted WPC panels or PU stone with LED lighting.</li>
-<li><strong>Bedroom headboard wall:</strong> WPC, upholstered panels or textured wallpaper.</li>
-<li><strong>Office reception and boardroom:</strong> WPC or acoustic panels for a polished, quiet space.</li>
-<li><strong>Kitchen, bathroom and laundry:</strong> PVC panels (away from the cooker).</li>
-<li><strong>Ceilings:</strong> POP for custom shapes, PVC for a fast, clean finish.</li>
-</ul>
-<h2>Smart combination</h2>
-<p>Many good windows mix all three: neutral paint on most walls, one panel feature wall, and a POP or PVC ceiling with LED lighting. It keeps the budget sensible while the room still feels high-end.</p>
-<p>Planning a new build or a refresh? Send us your measurements and we will recommend a mix that fits your budget.</p>`,
-  },
-  {
-    title: 'Decorating for the Nigerian Climate: Heat, Harmattan Dust and Rainy Season',
-    excerpt:
-      'Heat, humidity, harmattan dust and heavy rain are tough on windows. Choose materials and finishes that cope with Nigerian weather.',
-    metaTitle: 'Interior Decor for Nigerian Weather: Heat, Dust & Rain',
-    metaDescription:
-      'Choose curtains, flooring, wall panels and finishes that handle Nigerian heat, harmattan dust and rainy-season humidity, with practical care tips.',
-    keywords: ['interior decor Nigeria', 'harmattan dust home', 'humidity wall finish', 'curtains for hot weather Nigeria', 'durable flooring Nigeria'],
-    categories: ['Decor Guides'],
+      'Compare aluminium framed and frameless office glass partitions in Nigeria: looks, privacy, sound, glass thickness, doors and what affects the cost per m².',
+    keywords: ['office partition', 'office glass partition Nigeria', 'aluminium partition', 'frameless glass partition', 'glass partition price Lagos'],
+    categories: ['Commercial Glazing'],
     daysAgo: 4,
-    html: `<p>Nigerian weather changes through the year: hot and humid for months, dry and dusty during harmattan, then heavy rain. Your interior finishes should cope with all of it.</p>
-<h2>Heat and sunshine</h2>
+    html: `<p>Glass partitions divide an office into meeting rooms, manager's cabins and reception areas while keeping daylight flowing through the whole floor. They are faster and cleaner to install than block walls, and they can be moved if your office layout changes. There are two main styles.</p>
+<h2>Aluminium framed partitions</h2>
+<p>Glass panels sit in a slim aluminium frame, often with a solid lower panel. Framed partitions are cost-effective, sturdy and easy to fit with standard aluminium doors and blinds. They suit banks, schools, hospitals and busy offices where durability matters more than a minimal look.</p>
+<h2>Frameless glass partitions</h2>
+<p>Frameless partitions use thick tempered glass, usually 10mm or 12mm, fixed into slim floor and ceiling channels with clear joints between panels. The result is a clean, modern look that makes small offices feel larger. Pair them with a <a href="/articles/aluminium-doors-in-nigeria-swing-sliding-and-frameless-glass">frameless glass door</a> on a floor spring.</p>
+<h2>Privacy and sound</h2>
 <ul>
-<li><strong>Curtains and blinds:</strong> choose lined or blackout fabric, or solar-style roller blinds, to cut glare and heat. This helps your AC or fan work less.</li>
-<li><strong>Light colours</strong> on walls and ceilings bounce light and make rooms feel cooler.</li>
-<li><strong>Fade-resistant fabrics</strong> last longer near sunny windows.</li>
+<li><strong>Frosted film or frosted glass</strong> bands give privacy at eye level while letting light through.</li>
+<li><strong>Laminated or double glazing</strong> reduces sound between rooms, useful for boardrooms and HR offices. See our guide to <a href="/articles/soundproof-windows-in-nigeria">soundproof windows</a>.</li>
+<li><strong>Blinds</strong> between or behind the glass can be closed for meetings.</li>
 </ul>
-<h2>Harmattan dust</h2>
+<h2>What affects the price</h2>
 <ul>
-<li>Pick <strong>washable</strong> curtains and easy-wipe wall finishes such as PVC and WPC panels.</li>
-<li>Choose <strong>smooth or low-pile rugs</strong> that are easier to shake out and vacuum.</li>
-<li>Close windows with <strong>layered curtains</strong> during the dry season and wipe sills often.</li>
-<li>Dust fluted panel grooves with a soft brush.</li>
+<li>Partition area in square metres and the ceiling height.</li>
+<li>Framed or frameless system, and glass thickness.</li>
+<li>Number and type of doors.</li>
+<li>Frosting, branding film and blinds.</li>
 </ul>
-<h2>Rainy season and humidity</h2>
-<ul>
-<li>Fix leaks and damp walls <strong>before</strong> any panel, wallpaper or tile goes up.</li>
-<li>Pick <strong>moisture-friendly flooring</strong> such as SPC or good vinyl instead of untreated wood.</li>
-<li>Avoid heavy natural fabrics in rooms that stay damp. They can hold odour.</li>
-<li>Keep air moving. Ventilation protects furniture and fittings.</li>
-</ul>
-<h2>Power and noise</h2>
-<p>With generators and inverters in many homes and offices, <strong>LED lighting</strong> saves power, and <strong>acoustic or fabric-covered panels</strong> help soften noise in the rooms nearest to them.</p>
-<h2>A simple climate-smart checklist</h2>
-<ol>
-<li>Blackout or lined curtains in sun-facing rooms.</li>
-<li>Wipeable wall finishes in busy and dusty areas.</li>
-<li>SPC or vinyl flooring instead of untreated timber.</li>
-<li>LED ceiling and accent lighting.</li>
-<li>A dry, ventilated surface behind every panel and wallpaper.</li>
-</ol>
-<p>Tell us where you live and which rooms give you trouble, and we will recommend finishes that last.</p>`,
+<p>Partitions are priced per square metre plus doors, so the best way to budget is to share your floor plan. Always insist on tempered glass: it is a safety requirement for glass at body height.</p>
+<p>Fitting out an office? Send us your floor plan for a glass partition quote.</p>`,
   },
   {
-    title: '9ft by 4ft PVC Marble Sheet (3mm): Size, Uses and Installation Guide',
+    title: 'Casement Windows with Burglary Proof: Built-In vs Separate',
     excerpt:
-      'A full-size 9ft by 4ft PVC marble sheet covers a wall with very few joints. Learn the real size and thickness to expect, where to use it, what to avoid and how to install it.',
-    metaTitle: '9ft x 4ft PVC Marble Sheet (3mm): Uses, Size & Install',
+      'Should your burglary proof be built into the aluminium casement window or fixed as a separate protector? Compare strength, looks, cost and safety.',
+    metaTitle: 'Casement Window with Burglary Proof: Built-in vs Separate',
     metaDescription:
-      'Everything to know about the 9ft by 4ft 3mm PVC marble sheet: actual size, thickness, coverage, best rooms, limits, installation steps and care.',
-    keywords: ['marble sheet', 'PVC marble sheet', 'UV marble sheet', '9ft by 4ft marble sheet', '3mm marble sheet', 'marble sheet for TV wall'],
-    categories: ['Wall Panels', 'Decor Guides'],
-    daysAgo: 0,
-    featured: true,
-    html: `<p>The <strong>PVC marble sheet</strong>, also called a <strong>UV marble sheet</strong>, has become one of the most popular wall finishes for TV walls, bathrooms and shop windows. The full-size <strong>9ft by 4ft</strong> version is especially loved because one sheet covers a large section of wall with very few joints. This guide explains what it is, what size and thickness to expect, where it works, where it does not, and how to fit it.</p>
-<h2>What is a PVC marble sheet?</h2>
-<p>It is a rigid, thin PVC board with a printed marble pattern and a glossy UV-cured coating on the surface. The coating gives the high-shine look of polished marble, helps the surface resist scratches and keeps the colour from fading. It is a decorative wall finish, not real stone and not a structural material.</p>
-<h2>Size, thickness and coverage: what to expect</h2>
+      'Built-in burglary bars vs separate iron protectors for aluminium casement windows in Nigeria: strength, looks, fire safety and typical 2026 added costs.',
+    keywords: ['casement window with burglary proof', 'burglary proof windows Nigeria', 'casement window with net and burglary', 'aluminium window burglary proof design', 'window protector Nigeria'],
+    categories: ['Security', 'Window Guides'],
+    daysAgo: 5,
+    html: `<p>In Nigeria, most homeowners want every ground-floor window protected. With aluminium <a href="/articles/casement-window-prices-in-nigeria-2026">casement windows</a> there are two main ways to do it: burglary bars built into the window frame, or a separate steel protector fixed into the wall. Here is how they compare.</p>
+<h2>Built-in burglary proof</h2>
+<p>Aluminium or steel bars are fixed inside the casement frame during fabrication, so the window and its protection come as one unit. This is what most people mean by a <strong>casement window with burglary proof</strong>.</p>
 <ul>
-<li><strong>Width:</strong> about 1.22 m (4ft).</li>
-<li><strong>Height:</strong> a "9ft" sheet is usually sold at around 2.8 m (about 110 inches). Some suppliers cut slightly different lengths, such as 2.9 m, so the exact size varies.</li>
-<li><strong>Coverage:</strong> roughly 3.3 to 3.4 square metres per full sheet.</li>
-<li><strong>Thickness:</strong> sold as "3mm", but listings differ. Some sheets of this size are stated at 2.8mm, and others at 3mm with a small tolerance.</li>
-<li><strong>Weight:</strong> light enough for two people to carry. One manufacturer lists about 4.5 to 5.5 kg per square metre for 3mm sheets, which means roughly 15 to 19 kg for a full 9ft sheet.</li>
+<li><strong>Pros:</strong> neat, modern look; no extra work on the wall; the bars match the frame colour.</li>
+<li><strong>Cons:</strong> the protection is only as strong as the frame and its fixing into the wall, so the quality of the profile and the fixing matters.</li>
 </ul>
-<p><strong>Tip:</strong> do not assume. Ask the supplier for the exact length, width and thickness, and measure the sheets with a tape when they arrive, before you cut or glue anything.</p>
-<h2>Where a marble sheet works well</h2>
+<h2>Separate steel protector</h2>
+<p>A wrought-iron or mild-steel protector is anchored into the blockwork outside or inside the window.</p>
 <ul>
-<li><strong>TV and feature walls</strong> in living rooms</li>
-<li><strong>Bathrooms and shower walls</strong>, because the surface is non-porous and wipes clean</li>
-<li><strong>Kitchen splashbacks and sink areas</strong>, away from direct heat</li>
-<li><strong>Reception desks and lobby walls</strong> in offices and hotels</li>
-<li><strong>Salons, restaurants, shops and showrooms</strong> that want a luxury look on a sensible budget</li>
-<li><strong>Fireplace-style wall features</strong> that are decorative only</li>
+<li><strong>Pros:</strong> very strong when properly anchored; can be added to existing windows.</li>
+<li><strong>Cons:</strong> heavier look; needs painting to stop rust; can make window cleaning harder.</li>
 </ul>
-<h2>Where not to use it</h2>
+<h2>Adding a mosquito net</h2>
+<p>A popular combination is a <strong>casement window with net and burglary proof</strong>: the net sits on the inside so you can open the window for breeze at night while the bars keep intruders out. Read more in our guide to <a href="/articles/mosquito-nets-for-windows-in-nigeria">mosquito nets for windows</a>. Stainless steel security mesh does both jobs in one screen.</p>
+<h2>How much does burglary proof add?</h2>
+<p>As a 2026 guide, built-in aluminium burglary bars add about ₦20,000 to ₦45,000 per window over a plain casement window, and a separate steel protector costs about ₦25,000 to ₦70,000 depending on size and design. See <a href="/articles/security-and-burglary-proof-window-prices-in-nigeria">security and burglary-proof window prices</a> for the full breakdown.</p>
+<h2>Do not forget fire safety</h2>
+<p>Every bedroom should have a way out in an emergency. Consider at least one window or door with a lockable, openable protector, and keep the key somewhere everyone in the house knows.</p>
+<p>Want secure casement windows? Send us your window sizes for a free quote.</p>`,
+  },
+  {
+    title: 'Reflective Glass Windows: Pros, Cons and Colours',
+    excerpt:
+      'Reflective glass gives buildings that mirror look and keeps rooms cooler. Learn how it works, the popular colours in Nigeria, and when tinted or clear glass is better.',
+    metaTitle: 'Reflective Glass Windows in Nigeria: Pros, Cons & Colours',
+    metaDescription:
+      'How reflective glass works, popular colours in Nigeria (blue, silver, bronze, green), pros and cons for homes and offices, and how it compares to tinted glass.',
+    keywords: ['reflective glass', 'reflective glass windows Nigeria', 'blue reflective glass', 'tinted glass vs reflective glass', 'mirror glass windows'],
+    categories: ['Doors & Glass', 'Window Guides'],
+    daysAgo: 6,
+    html: `<p>Reflective glass has a thin metallic coating that bounces back part of the sunlight. From outside it looks like a mirror; from inside you can still see out. It is one of the most popular window glass choices in Nigeria for offices, churches, plazas and modern homes, because it cuts heat and glare and gives daytime privacy.</p>
+<h2>How reflective glass works</h2>
+<p>The coating reflects a share of the sun's heat and light before it enters the room. During the day the outside is brighter than the inside, so people outside see a reflection while you see out clearly. At night, with lights on indoors, the effect reverses and people can see in, so you still need blinds or curtains for night-time privacy.</p>
+<h2>Popular colours</h2>
 <ul>
-<li><strong>Outdoors and exterior walls.</strong> These sheets are made for interior use.</li>
-<li><strong>Floors.</strong> They are wall finishes, not flooring.</li>
-<li><strong>Right next to a cooker, stove or open flame.</strong> One manufacturer rates its sheet for heat up to about 93 degrees Celsius, which is fine for a kitchen wall but not for direct contact with hot cookware or flames.</li>
-<li><strong>Damp or crumbling walls.</strong> Fix the damp first.</li>
+<li><strong>Blue reflective:</strong> the classic look for offices, banks and churches.</li>
+<li><strong>Silver or grey reflective:</strong> a neutral, modern mirror finish.</li>
+<li><strong>Bronze or brown:</strong> warm tones that suit homes and earthy facades.</li>
+<li><strong>Green reflective:</strong> common on commercial buildings and curtain walls.</li>
 </ul>
-<h2>Marble sheet vs real marble</h2>
-<p>Real marble is heavy, expensive and needs skilled fitting and sealing. A PVC marble sheet gives a similar polished look at a far lower weight, installs in hours instead of days and needs no grout. You give up the natural variation and the feel of real stone, so it suits people who want the look rather than the material.</p>
-<h2>What you need to install it</h2>
+<h2>Pros</h2>
 <ul>
-<li>Construction or panel adhesive recommended by your supplier</li>
-<li>Tape measure, pencil, spirit level and a straight edge</li>
-<li>Utility knife or fine-tooth saw, depending on the sheet</li>
-<li>Notched trowel or adhesive gun</li>
-<li>Matching silicone sealant for seams and edges, and trims where needed</li>
+<li>Reduces solar heat, so rooms stay cooler and air conditioners work less.</li>
+<li>Cuts glare on screens and desks.</li>
+<li>Gives daytime privacy without blinds.</li>
+<li>Creates a sleek, uniform look on <a href="/articles/curtain-wall-glazing-in-nigeria-types-costs-and-uses">curtain walls</a> and facades.</li>
 </ul>
-<h2>How to install a full-size sheet</h2>
-<ol>
-<li><strong>Prepare the wall.</strong> It must be clean, dry, flat and firm. Remove loose paint and dust and repair holes.</li>
-<li><strong>Measure and mark.</strong> Check the wall height against the sheet length and mark cut lines and socket positions.</li>
-<li><strong>Dry-fit first.</strong> Hold the sheet up to confirm the fit before applying adhesive.</li>
-<li><strong>Apply adhesive.</strong> Run a bead along the edges, about 1 cm in from the border, then add zigzag lines across the middle, spaced a few inches apart.</li>
-<li><strong>Position and press.</strong> With a helper, place the sheet from the bottom, align it to your level line and press firmly across the whole surface.</li>
-<li><strong>Finish the joints.</strong> Seal seams and edges with matching silicone or cover them with a trim. In wet areas, seal carefully.</li>
-<li><strong>Allow it to cure</strong> as the adhesive instructions say.</li>
-</ol>
-<p>A single wall typically takes only a few hours once the surface is ready.</p>
-<h2>Handling a 9ft sheet</h2>
-<p>A sheet this long is awkward in tight stairwells and small cars. Carry it on its long edge with two people, keep it flat during transport so it does not bend, and plan your route through doors before you collect it. Cut with the finished side up and support the sheet fully while cutting.</p>
-<h2>Care and cleaning</h2>
-<p>Wipe with a damp cloth and a little mild soap. Avoid abrasive pads, harsh solvents and scrubbing powders, which can dull the gloss. Wipe water splashes dry in bathrooms to keep the shine.</p>
-<h2>Quick buying checklist</h2>
-<ol>
-<li>Confirm the <strong>exact size and thickness</strong>.</li>
-<li>Ask if the sheet is <strong>interior-use only</strong> and what it is rated for.</li>
-<li>Check the <strong>surface for scratches</strong> and look at several sheets for colour and vein match.</li>
-<li>Buy <strong>one or two extra sheets</strong> if your wall needs cuts, because later batches may not match exactly.</li>
-<li>Ask about the right <strong>adhesive, sealant and trims</strong>.</li>
-</ol>
-<p>Send us your wall size and we will help you work out how many sheets you need and recommend a design.</p>`,
+<h2>Cons</h2>
+<ul>
+<li>Lets in less daylight than clear glass, so rooms can feel darker.</li>
+<li>No privacy at night with the lights on.</li>
+<li>Strong reflections can dazzle neighbours or drivers in some positions.</li>
+</ul>
+<h2>Reflective, tinted or clear?</h2>
+<p>Tinted glass is coloured through the body and reduces heat with less mirror effect. Clear glass gives the most light and suits shaded windows. Frosted glass is best for bathrooms. Our guides to <a href="/articles/tinted-frosted-or-clear-glass-which-window-glass-to-choose">tinted, frosted or clear glass</a> and <a href="/articles/window-glass-types-and-prices-in-nigeria">window glass prices</a> compare all the options.</p>
+<p>Not sure which glass suits your building? Ask us for samples and a free quote.</p>`,
+  },
+  {
+    title: 'Windows for Churches, Mosques and Event Halls',
+    excerpt:
+      'Large worship centres and halls need windows that bring in light and air without glare or heat. A guide to tall aluminium windows, glass and ventilation for big spaces.',
+    metaTitle: 'Windows for Churches & Event Halls in Nigeria: Guide',
+    metaDescription:
+      'Choose windows for churches, mosques, schools and event halls in Nigeria: tall aluminium windows, projected vents, reflective glass, security and maintenance.',
+    keywords: ['church windows Nigeria', 'aluminium windows for church', 'event hall windows', 'tall aluminium windows', 'school windows Nigeria'],
+    categories: ['Window Guides', 'Commercial Glazing'],
+    daysAgo: 7,
+    html: `<p>Churches, mosques, event halls and school assembly halls have very tall walls and hold hundreds of people at a time. The windows have to bring in daylight, move a lot of air, keep out rain and stay secure when the building is empty. Here is how to plan them.</p>
+<h2>Go tall and combine window types</h2>
+<p>The best designs for big halls combine fixed glass with opening sections. A typical tall aluminium window has a fixed picture panel or arched head at the top, <a href="/articles/projected-windows-what-they-are-and-where-to-use-them">projected windows</a> in the middle that open even in the rain, and <a href="/articles/casement-window-prices-in-nigeria-2026">casement windows</a> or sliding windows at the bottom for cross ventilation.</p>
+<h2>Light without glare or heat</h2>
+<ul>
+<li><strong>Reflective or tinted glass</strong> on sun-facing walls keeps the hall cooler and cuts glare. See our guide to <a href="/articles/reflective-glass-windows-pros-cons-and-colours">reflective glass</a>.</li>
+<li><strong>Clear glass</strong> on shaded walls brings in the most daylight.</li>
+<li><strong>Frosted or decorative glass</strong> behind the altar or stage reduces distraction.</li>
+</ul>
+<h2>Ventilation for large crowds</h2>
+<p>A full hall gets hot quickly, especially during power cuts. Plan opening windows on opposite walls so air can flow across the hall, and put projected vents high up where hot air collects. Add mosquito nets to the lower windows for evening services.</p>
+<h2>Security</h2>
+<p>Halls are often empty for days. Use burglary proof on ground-floor windows and laminated glass where windows are easy to reach. Our guide to <a href="/articles/casement-windows-with-burglary-proof-built-in-vs-separate">casement windows with burglary proof</a> explains the options.</p>
+<h2>Maintenance</h2>
+<p>Tall windows need safe access for cleaning. Ask for opening sections that can be reached from inside, stainless steel hinges and stays, and drainage in the frames. A yearly check of seals, handles and locks keeps everything working smoothly. See <a href="/articles/how-to-clean-and-maintain-aluminium-windows">how to clean and maintain aluminium windows</a>.</p>
+<p>Building or renovating a worship centre or hall? Send us your drawings for a window quote.</p>`,
   },
 ];
-
-/** "In Nigeria" notes: local context appended to every article (before the closing call-to-action). */
-const NG_NOTES: Record<string, string> = {
-  '9ft by 4ft PVC Marble Sheet (3mm): Size, Uses and Installation Guide':
-    '<p>Marble sheet sizes sold in Nigeria are not all the same. Common listings include about 1.2 m by 2.9 m and 1.2 m by 2.4 m, as well as the 9ft by 4ft size, so always confirm the length and thickness before you order and measure on delivery. The glossy surface wipes clean of harmattan dust and bathroom humidity, which makes it popular for TV walls, salons, shops and bathrooms. Keep it for interior walls, and do not fit it over a damp wall after the rains.</p>',
-  'WPC Wall Panels: A Practical Buyer Guide':
-    '<p>Panels that look like timber but are not attacked by termites are a real advantage in Nigeria, and the lighter weight helps on blockwork and on upper floors of duplexes and estates. Always confirm that a panel is rated for indoor use before putting it in a room, and keep outdoor-rated products for balconies and open areas exposed to rain and strong sun.</p>',
-  'Fluted Wall Panels: How to Style, Light and Install Them':
-    '<p>Fluted panels are a favourite for living-room TV walls, church foyers, hotel lobbies and office receptions in Lagos, Abuja and Port Harcourt. Pair them with LED strips, which also use less power on inverter or generator supply, and make sure the wall is fully dry after the rains before you install.</p>',
-  'SPC vs WPC vs Vinyl Flooring: Which Should You Choose?':
-    '<p>In Nigerian homes, flooring faces dust, sudden rain, heavy foot traffic and furniture that gets moved often. SPC is a strong pick for living areas, shops and offices, while vinyl suits rental apartments and quick refits. Check that the surface under any floor is level and dry, and buy a little extra from the same batch because designs may not match on a later restock.</p>',
-  'Acoustic Wall Panels: Quieter Rooms Without Losing Style':
-    '<p>Between street noise, neighbours, generators and busy open-plan offices, many Nigerian spaces are noisy. Acoustic panels work well in offices, recording rooms, classrooms, restaurants, event halls and worship centres, and in rooms nearest the generator house. They reduce echo inside the room, so pair them with proper sealing if you also need to block noise from outside.</p>',
-  'Flexible Stone and Ceramic Tile: Natural Looks, Lighter Weight':
-    '<p>Lightweight cladding is useful on estate perimeter walls, gate pillars, shop fronts and restaurants where real stone would be heavy and costly to transport. For outdoor surfaces exposed to Nigerian sun and rain, ask specifically for an exterior-rated product.</p>',
-  'How to Clean and Care for Wall Panels and Flooring':
-    '<p>During harmattan, dust settles quickly, so wipe panels and mop floors more often. In the rainy season, keep entrances dry with mats to stop mud and water being tracked in, and dry any spills straight away.</p>',
-  'PVC Wall Panels: Pros, Cons and Where They Work Best':
-    '<p>PVC panels are popular in Nigeria for bathrooms, kitchens, shops, salons, schools and rented flats where landlords and tenants want a clean finish at a sensible price. They are also widely used on ceilings. Make sure you treat any damp or leak first, because trapped moisture behind a panel can lead to mould.</p>',
-  'PU Stone Wall Panels: Get the Stone Look Without the Weight':
-    '<p>PU stone is a hit for Nigerian gate houses, compound walls, entrances, hotel lobbies, restaurants and living-room feature walls. Choose UV-stable, exterior-rated panels for anything that faces sun and rain, and keep them clear of open flame.</p>',
-  'How to Choose Curtains: Fabric, Length, Colour and Fit':
-    '<p>In Nigeria, curtains need to handle strong sun, dust and heat, so lined or blackout fabric is a smart buy for sun-facing rooms. Many Nigerian homes use double layers: sheers during the day for soft light and heavier curtains at night. Choose washable fabric for harmattan season, and remember that generator or AC noise is softened by thick, full curtains.</p>',
-  'Roller, Roman and Zebra Blinds: Which Blind Is Right for You?':
-    '<p>Roller and zebra blinds are very popular in Nigerian offices, apartments and shops because they control glare and heat without taking up space. In dusty areas pick smooth, wipeable fabrics, and consider blackout fabric for bedrooms where you sleep during the day or need darkness during power cuts.</p>',
-  'Wallpaper Ideas: How to Choose, Style and Apply Wallpaper':
-    '<p>Wallpaper needs a dry, sound wall. In humid Nigerian conditions, fix leaks first, prime the wall and choose vinyl-coated or washable wallpaper for busy rooms. Buy all rolls from the same batch, because colour can vary between batches.</p>',
-  'Ceiling and Lighting Ideas to Lift Any Room':
-    '<p>POP ceilings with cove lighting are a Nigerian favourite, and PVC ceiling panels are a clean, quick alternative. Choose energy-saving LED lights, which are easier on generators and inverters, and ask about dimmers and warm-white options for a relaxed evening feel.</p>',
-  'Sofa and Upholstery Fabrics: How to Pick Fabric That Lasts':
-    '<p>Nigerian heat and dust affect sofas, so breathable, easy-to-clean fabrics are worth the choice. Choose tightly woven or performance fabrics for family homes, and keep sofas out of direct afternoon sun to prevent fading.</p>',
-  'Wall Panels vs Paint vs POP: What Works Best in Nigerian Homes':
-    '',
-  'Decorating for the Nigerian Climate: Heat, Harmattan Dust and Rainy Season':
-    '',
-};
-
-function withNigeriaNote(title: string, html: string): string {
-  const note = NG_NOTES[title];
-  if (!note) return html;
-  const i = html.lastIndexOf('<p>');
-  return html.slice(0, i) + '<h2>In Nigeria</h2>\n' + note + '\n' + html.slice(i);
-}
 
 /** Internal links: strong SEO signal and keeps readers moving through the site. */
 function relatedSection(self: Seed): string {
@@ -766,7 +307,7 @@ function relatedSection(self: Seed): string {
     .slice(0, 3)
     .map(({ o }) => `<li><a href="/articles/${slugify(o.title)}">${o.title}</a></li>`)
     .join('');
-  return `<h2>Related guides</h2><ul>${picks}</ul><p>Have questions? <a href="/about">Contact Nasuru Windows</a> for a free quote, or <a href="/articles">browse all our guides</a>.</p>`;
+  return `<h2>Related guides</h2><ul>${picks}</ul><p>Ready for a price? <a href="/about">Contact Nasuru Windows Technologies</a> for a free quote, try our <a href="/estimator">window cost estimator</a>, or <a href="/articles">browse all our guides</a>.</p>`;
 }
 
 function checkSeo(a: Seed) {
@@ -794,9 +335,8 @@ async function main() {
   for (const a of ARTICLES) {
     const slug = slugify(a.title);
     checkSeo(a);
-    const withNote = withNigeriaNote(a.title, a.html);
     // Replace the plain closing call-to-action with related links and a linked call-to-action.
-    const html = withNote.slice(0, withNote.lastIndexOf('<p>')) + relatedSection(a);
+    const html = a.html.slice(0, a.html.lastIndexOf('<p>')) + relatedSection(a);
     const keywords = [...new Set([...a.keywords, 'Nigeria', 'Lagos'])];
     const publishedAt = new Date(Date.now() - a.daysAgo * 86_400_000).toISOString();
     const rows = await sql`
@@ -805,7 +345,7 @@ async function main() {
          status, featured, author, reading_minutes, published_at)
       VALUES
         (${slug}, ${a.title}, ${a.excerpt}, ${html}, ${a.metaTitle}, ${a.metaDescription},
-         ${keywords}, 'published', ${a.featured ?? false}, 'Nasuru Windows',
+         ${keywords}, 'published', ${a.featured ?? false}, 'Nasuru Windows Technologies',
          ${estimateReadingMinutes(html)}, ${publishedAt})
       ON CONFLICT (slug) DO UPDATE SET
         title = EXCLUDED.title, excerpt = EXCLUDED.excerpt, content_html = EXCLUDED.content_html,

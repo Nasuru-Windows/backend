@@ -3,13 +3,13 @@ import { productSchema } from '../validation/schemas';
 import { mapProductRecord, publicProduct } from '../lib/products';
 
 const validProduct = {
-  name: 'PVC/UV marble sheet',
-  size: '4ft x 8ft',
-  width: 1.2192,
-  length: 2.4384,
+  name: 'Aluminium casement window',
+  size: '1200mm x 1200mm',
+  width: 1.2,
+  length: 1.2,
   kind: 'sheet',
   price: '',
-  unitName: 'sheet',
+  unitName: 'window',
 };
 
 describe('productSchema', () => {
@@ -36,7 +36,7 @@ describe('productSchema', () => {
       galleryImages: [{
         url: 'https://res.cloudinary.com/example/image/upload/product.jpg',
         publicId: 'products/product',
-        alt: 'Installed marble sheet',
+        alt: 'Installed casement window',
         category: 'customer',
         caption: 'Customer living-room installation',
       }],
@@ -72,14 +72,14 @@ describe('productSchema', () => {
 
 describe('product record mapping', () => {
   const legacyRecord = {
-    id: 'uv-marble-8x4',
-    name: 'PVC/UV marble sheet',
-    size: '4ft x 8ft',
-    width_m: 1.2192,
-    length_m: 2.4384,
+    id: 'aluminium-casement-window-1200x1200',
+    name: 'Aluminium casement window',
+    size: '1200mm x 1200mm',
+    width_m: 1.2,
+    length_m: 1.2,
     kind: 'sheet',
     price: 30000,
-    unit_name: 'sheet',
+    unit_name: 'window',
     active: true,
     featured: false,
     sort_order: 0,
@@ -94,7 +94,7 @@ describe('product record mapping', () => {
       gallery_images: [{
         url: 'https://res.cloudinary.com/example/image/upload/product.jpg',
         publicId: 'products/product',
-        alt: 'Marble sheet',
+        alt: 'Casement window',
         category: 'product',
         caption: '',
       }],
@@ -106,7 +106,7 @@ describe('product record mapping', () => {
     expect(mapProductRecord(legacyRecord).galleryImages).toEqual([]);
     expect(publicRecord.galleryImages[0]).toEqual({
       url: 'https://res.cloudinary.com/example/image/upload/product.jpg',
-      alt: 'Marble sheet',
+      alt: 'Casement window',
       category: 'product',
       caption: '',
     });
